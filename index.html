@@ -4,14 +4,130 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To - Do list</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="src/css/style.scss">
+    <link rel="stylesheet" href="src/css/modern-normalize.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header>
-        <div class="container">
-            
-        </div>
+<section class="head">
+        <header class="header">
+       <div class="header__icon"><i class="ri-task-line"></i></div>
+       <div class="header__text">Tasks</div>
     </header>
+
+    <nav class="nav">
+        <button class="nav__button nav__active--button">Task</button>
+        <button class="nav__button">Completed</button>
+    </nav>
+</section>
+
+<section class="task">
+
+    <div class="task__item">
+        <div class="task__icon"><i class="ri-circle-line"></i></div>
+        <div class="task__wrapper">
+            <div class="task__title--wrapper">
+                <div class="task__title">Write project report</div>
+                <div class="task__priority task__priority--high"><span><i class="ri-flag-line"></i></span>High</div>
+            </div>
+            <div class="task__descr">
+                Draft the quarterly project status report including milestones, deliverables, and risk assessment for stakeholder review.
+            </div>
+            <div class="task__date">Due: Jan 28, 2025</div>
+        </div>
+    </div>
+
+     <div class="task__item">
+        <div class="task__icon"><i class="ri-circle-line"></i></div>
+        <div class="task__wrapper">
+            <div class="task__title--wrapper">
+                <div class="task__title">Team meeting prep</div>
+                <div class="task__priority task__priority--medium"><span><i class="ri-flag-line"></i></span>Medium</div>
+            </div>
+            <div class="task__descr">
+                Prepare agenda items, slide deck, and talking points for the upcoming sprint planning session with the development team.
+            </div>
+            <div class="task__date">Due: Jan 30, 2025</div>
+        </div>
+    </div>
+
+     <div class="task__item">
+        <div class="task__icon"><i class="ri-circle-line"></i></div>
+        <div class="task__wrapper">
+            <div class="task__title--wrapper">
+                <div class="task__title">Update documentation</div>
+                <div class="task__priority task__priority--low"><span><i class="ri-flag-line"></i></span>Low</div>
+            </div>
+            <div class="task__descr">
+              Review and update the API documentation to reflect recent changes in endpoints, authentication flow, and response schemas.
+            </div>
+            <div class="task__date">Due: Feb 5, 2025</div>
+        </div>
+    </div>
+
+    
+     <div class="task__item">
+        <div class="task__icon"><i class="ri-circle-fill"></i></i></div>
+        <div class="task__wrapper">
+            <div class="task__title--wrapper">
+                <div class="task__title task__title--completed">Update documentation</div>
+                <div class="task__priority task__priority--low task__priority--completed"><span><i class="ri-flag-line"></i></span>Low</div>
+            </div>
+            <div class="task__descr">
+              Review and update the API documentation to reflect recent changes in endpoints, authentication flow, and response schemas.
+            </div>
+            <div class="task__date">Due: Feb 5, 2025</div>
+        </div>
+    </div>
+
+<button class="add__task"><i class="ri-add-large-line"></i></i></button>
+
+</section>
+
+
+<div class="modal hide">
+    <div class="modal__wrapper">
+        <div class="modal__title">Add new task</div>
+
+        <form class="modal__form">
+            <div class="modal__input">
+                <label for="title">Title</label>
+                <input type="text" id="title" placeholder="Enter task title" required>
+            </div>
+
+            <div class="modal__input">
+                <label for="descr">Description</label>
+                <input type="text" id="descr" placeholder="Enter task description" required>
+            </div>
+
+            <div class="modal__priority">
+                <button type="button" class="modal__priority-btn">High</button>
+                <button type="button" class="modal__priority-btn modal__priority-btn--active">Medium</button>
+                <button type="button" class="modal__priority-btn">Low</button>
+            </div>
+
+            <div class="modal__input modal__date">
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <div class="modal__footer">
+                <button type="button" class="modal__cancel">Cancel</button>
+                <button type="submit" class="modal__submit">Add task</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+
+
+
+
 
     <script src="js/main.js"></script>
 </body>
